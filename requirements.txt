@@ -1,0 +1,36 @@
+# ============================================================
+# Bannerghatta ESZ — Sub-Pixel Early Warning System
+# Python Dependencies (pinned versions)
+# ============================================================
+
+# Google Earth Engine
+earthengine-api==1.4.2
+geemap==0.36.1
+
+# Geospatial Processing
+rasterio==1.4.3
+geopandas==1.0.1
+shapely==2.0.6
+pyproj==3.7.1
+fiona==1.10.1
+
+# Core Scientific Computing
+numpy==2.1.3
+scipy==1.14.1
+
+# Visualization
+matplotlib==3.9.3
+folium==0.18.0
+branca==0.8.1
+
+# Progress Bars
+tqdm==4.67.1
+
+# Environment & Configuration
+python-dotenv==1.0.1
+
+# Testing
+pytest==8.3.4
+
+# Utilities
+click==8.1.8
