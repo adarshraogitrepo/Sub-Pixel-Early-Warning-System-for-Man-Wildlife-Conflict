@@ -4,7 +4,7 @@
 # ============================================================
 
 # Google Earth Engine
-earthengine-api==1.4.2
+earthengine-api>=1.5.12
 geemap==0.36.1
 
 # Geospatial Processing

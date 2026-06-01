@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_99170a9707de585dc06ef457204e38b6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    
+                <style>
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_99170a9707de585dc06ef457204e38b6" ></div>
+        
+    
+<div id="legend-panel" style="
+    position: fixed; 
+    bottom: 30px; 
+    right: 30px; 
+    width: 220px; 
+    height: 125px; 
+    background-color: rgba(10, 13, 18, 0.95); 
+    border: 2px solid #00e5cc;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #ffffff;
+    z-index: 9999;
+    box-shadow: 0 0 15px rgba(0, 229, 204, 0.3);
+    pointer-events: auto;
+">
+    <div style="font-weight: bold; margin-bottom: 6px; color: #00e5cc; border-bottom: 1px solid #00e5cc; padding-bottom: 4px; font-size: 12px;">MAP LEGEND</div>
+    <div style="display: flex; align-items: center; margin-bottom: 6px;">
+        <div style="width: 20px; height: 12px; background: linear-gradient(to right, black, red, yellow, white); margin-right: 8px; border: 1px solid #555;"></div>
+        <span>Concrete Fraction (2026)</span>
+    </div>
+    <div style="display: flex; align-items: center; margin-bottom: 6px;">
+        <div style="width: 20px; height: 12px; background-color: rgba(230, 57, 70, 0.5); border: 1.5px solid #e63946; margin-right: 8px;"></div>
+        <span>Hotspots (>10% Growth)</span>
+    </div>
+    <div style="display: flex; align-items: center; margin-bottom: 6px;">
+        <div style="width: 20px; height: 12px; border: 2px dashed #2d6a4f; margin-right: 8px;"></div>
+        <span>ESZ Boundary (AOI)</span>
+    </div>
+    <div style="display: flex; align-items: center;">
+        <span style="font-size: 13px; margin-right: 8px; line-height: 12px;">🐘</span>
+        <span>Elephant Conflict Event</span>
+    </div>
+</div>
+</body>
+<script>
+    
+    
+            var map_99170a9707de585dc06ef457204e38b6 = L.map(
+                "map_99170a9707de585dc06ef457204e38b6",
+                {
+                    center: [12.875, 77.55],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 13,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+            L.control.scale().addTo(map_99170a9707de585dc06ef457204e38b6);
+
+            
+
+        
+    
+            var tile_layer_f6d596f9cf6a7bea39726b72f61f6928 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 20, "maxZoom": 20, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+        
+    
+            tile_layer_f6d596f9cf6a7bea39726b72f61f6928.addTo(map_99170a9707de585dc06ef457204e38b6);
+        
+    
+            var image_overlay_df527d0e52688ccab1b2be82c77f4712 = L.imageOverlay(
+                "data:image/png;base64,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",
+                [[12.8, 77.45], [12.95, 77.65]],
+                {"crossOrigin": false, "interactive": true, "opacity": 0.8, "zindex": 1}
+            );
+        
+    
+            image_overlay_df527d0e52688ccab1b2be82c77f4712.addTo(map_99170a9707de585dc06ef457204e38b6);
+        
+    
+        function geo_json_b811a642fde1c5afeba5de65fef02982_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#e63946", "fillColor": "#e63946", "fillOpacity": 0.45, "weight": 1.5};
+            }
+        }
+
+        function geo_json_b811a642fde1c5afeba5de65fef02982_onEachFeature(feature, layer) {
+            layer.on({
+            });
+        };
+        var geo_json_b811a642fde1c5afeba5de65fef02982 = L.geoJson(null, {
+                onEachFeature: geo_json_b811a642fde1c5afeba5de65fef02982_onEachFeature,
+            
+                style: geo_json_b811a642fde1c5afeba5de65fef02982_styler,
+        });
+
+        function geo_json_b811a642fde1c5afeba5de65fef02982_add (data) {
+            geo_json_b811a642fde1c5afeba5de65fef02982
+                .addData(data);
+        }
+            geo_json_b811a642fde1c5afeba5de65fef02982_add({"features": [{"geometry": {"coordinates": [[[77.574, 12.95], [77.574, 12.9485], [77.57600000000001, 12.9485], [77.57600000000001, 12.95], [77.574, 12.95]]], "type": "Polygon"}, "id": "0", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.58200000000001, 12.95], [77.58200000000001, 12.9485], [77.584, 12.9485], [77.584, 12.95], [77.58200000000001, 12.95]]], "type": "Polygon"}, "id": "1", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.56400000000001, 12.9485], [77.56400000000001, 12.947], [77.566, 12.947], [77.566, 12.9485], [77.56400000000001, 12.9485]]], "type": "Polygon"}, "id": "2", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.63000000000001, 12.9485], [77.63000000000001, 12.947], [77.632, 12.947], [77.632, 12.9485], [77.63000000000001, 12.9485]]], "type": "Polygon"}, "id": "3", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.49000000000001, 12.943999999999999], [77.49000000000001, 12.942499999999999], [77.492, 12.942499999999999], [77.492, 12.943999999999999], [77.49000000000001, 12.943999999999999]]], "type": "Polygon"}, "id": "4", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.616, 12.942499999999999], [77.616, 12.940999999999999], [77.61800000000001, 12.940999999999999], [77.61800000000001, 12.942499999999999], [77.616, 12.942499999999999]]], "type": "Polygon"}, "id": "5", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.616, 12.9305], [77.616, 12.929], [77.61800000000001, 12.929], [77.61800000000001, 12.9305], [77.616, 12.9305]]], "type": "Polygon"}, "id": "6", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.47, 12.929], [77.47, 12.9275], [77.47200000000001, 12.9275], [77.47200000000001, 12.929], [77.47, 12.929]]], "type": "Polygon"}, "id": "7", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.53800000000001, 12.929], [77.53800000000001, 12.9275], [77.54, 12.9275], [77.54, 12.929], [77.53800000000001, 12.929]]], "type": "Polygon"}, "id": "8", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.56, 12.9215], [77.56, 12.92], [77.562, 12.92], [77.562, 12.9215], [77.56, 12.9215]]], "type": "Polygon"}, "id": "9", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.556, 12.9185], [77.556, 12.917], [77.558, 12.917], [77.558, 12.9185], [77.556, 12.9185]]], "type": "Polygon"}, "id": "10", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.47200000000001, 12.9155], [77.47200000000001, 12.914], [77.474, 12.914], [77.474, 12.9155], [77.47200000000001, 12.9155]]], "type": "Polygon"}, "id": "11", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.59, 12.9065], [77.59, 12.905], [77.592, 12.905], [77.592, 12.9065], [77.59, 12.9065]]], "type": "Polygon"}, "id": "12", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.61800000000001, 12.9005], [77.61800000000001, 12.899], [77.62, 12.899], [77.62, 12.9005], [77.61800000000001, 12.9005]]], "type": "Polygon"}, "id": "13", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.60000000000001, 12.899], [77.60000000000001, 12.897499999999999], [77.602, 12.897499999999999], [77.602, 12.899], [77.60000000000001, 12.899]]], "type": "Polygon"}, "id": "14", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.61, 12.899], [77.61, 12.897499999999999], [77.61200000000001, 12.897499999999999], [77.61200000000001, 12.899], [77.61, 12.899]]], "type": "Polygon"}, "id": "15", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.51, 12.917], [77.51, 12.9155], [77.504, 12.9155], [77.504, 12.914], [77.5, 12.914], [77.5, 12.9125], [77.498, 12.9125], [77.498, 12.9095], [77.49600000000001, 12.9095], [77.49600000000001, 12.905], [77.494, 12.905], [77.494, 12.9035], [77.49600000000001, 12.9035], [77.49600000000001, 12.902], [77.498, 12.902], [77.498, 12.9005], [77.49600000000001, 12.9005], [77.49600000000001, 12.899], [77.498, 12.899], [77.498, 12.895999999999999], [77.5, 12.895999999999999], [77.5, 12.894499999999999], [77.504, 12.894499999999999], [77.504, 12.893], [77.51, 12.893], [77.51, 12.8915], [77.512, 12.8915], [77.512, 12.893], [77.518, 12.893], [77.518, 12.894499999999999], [77.522, 12.894499999999999], [77.522, 12.895999999999999], [77.524, 12.895999999999999], [77.524, 12.899], [77.52600000000001, 12.899], [77.52600000000001, 12.9035], [77.528, 12.9035], [77.528, 12.905], [77.52600000000001, 12.905], [77.52600000000001, 12.9095], [77.524, 12.9095], [77.524, 12.9125], [77.522, 12.9125], [77.522, 12.914], [77.518, 12.914], [77.518, 12.9155], [77.512, 12.9155], [77.512, 12.917], [77.51, 12.917]], [[77.51400000000001, 12.9125], [77.516, 12.9125], [77.516, 12.911], [77.51400000000001, 12.911], [77.51400000000001, 12.9125]]], "type": "Polygon"}, "id": "16", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.462, 12.8915], [77.462, 12.89], [77.464, 12.89], [77.464, 12.8915], [77.462, 12.8915]]], "type": "Polygon"}, "id": "17", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.486, 12.89], [77.486, 12.8885], [77.488, 12.8885], [77.488, 12.89], [77.486, 12.89]]], "type": "Polygon"}, "id": "18", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.50800000000001, 12.8855], [77.50800000000001, 12.884], [77.51, 12.884], [77.51, 12.8855], [77.50800000000001, 12.8855]]], "type": "Polygon"}, "id": "19", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.53200000000001, 12.8855], [77.53200000000001, 12.884], [77.534, 12.884], [77.534, 12.8855], [77.53200000000001, 12.8855]]], "type": "Polygon"}, "id": "20", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.46000000000001, 12.881], [77.46000000000001, 12.8795], [77.462, 12.8795], [77.462, 12.881], [77.46000000000001, 12.881]]], "type": "Polygon"}, "id": "21", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.60600000000001, 12.8795], [77.60600000000001, 12.878], [77.608, 12.878], [77.608, 12.8795], [77.60600000000001, 12.8795]]], "type": "Polygon"}, "id": "22", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.622, 12.8765], [77.622, 12.875], [77.62400000000001, 12.875], [77.62400000000001, 12.8765], [77.622, 12.8765]]], "type": "Polygon"}, "id": "23", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.60000000000001, 12.875], [77.60000000000001, 12.872], [77.602, 12.872], [77.602, 12.875], [77.60000000000001, 12.875]]], "type": "Polygon"}, "id": "24", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.522, 12.8735], [77.522, 12.872], [77.524, 12.872], [77.524, 12.8735], [77.522, 12.8735]]], "type": "Polygon"}, "id": "25", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.61, 12.8735], [77.61, 12.872], [77.61200000000001, 12.872], [77.61200000000001, 12.8735], [77.61, 12.8735]]], "type": "Polygon"}, "id": "26", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.548, 12.869], [77.548, 12.8675], [77.55, 12.8675], [77.55, 12.869], [77.548, 12.869]]], "type": "Polygon"}, "id": "27", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.57000000000001, 12.897499999999999], [77.57000000000001, 12.895999999999999], [77.562, 12.895999999999999], [77.562, 12.894499999999999], [77.558, 12.894499999999999], [77.558, 12.893], [77.556, 12.893], [77.556, 12.8915], [77.554, 12.8915], [77.554, 12.8885], [77.552, 12.8885], [77.552, 12.8825], [77.55, 12.8825], [77.55, 12.881], [77.552, 12.881], [77.552, 12.878], [77.55, 12.878], [77.55, 12.8765], [77.552, 12.8765], [77.552, 12.875], [77.556, 12.875], [77.556, 12.8735], [77.554, 12.8735], [77.554, 12.872], [77.556, 12.872], [77.556, 12.8705], [77.558, 12.8705], [77.558, 12.869], [77.562, 12.869], [77.562, 12.8675], [77.57000000000001, 12.8675], [77.57000000000001, 12.866], [77.572, 12.866], [77.572, 12.8675], [77.58, 12.8675], [77.58, 12.869], [77.584, 12.869], [77.584, 12.8705], [77.586, 12.8705], [77.586, 12.872], [77.58800000000001, 12.872], [77.58800000000001, 12.875], [77.59, 12.875], [77.59, 12.881], [77.592, 12.881], [77.592, 12.8825], [77.59, 12.8825], [77.59, 12.8885], [77.58800000000001, 12.8885], [77.58800000000001, 12.8915], [77.586, 12.8915], [77.586, 12.893], [77.584, 12.893], [77.584, 12.894499999999999], [77.58, 12.894499999999999], [77.58, 12.895999999999999], [77.572, 12.895999999999999], [77.572, 12.897499999999999], [77.57000000000001, 12.897499999999999]], [[77.56, 12.89], [77.562, 12.89], [77.562, 12.8885], [77.56, 12.8885], [77.56, 12.89]], [[77.56400000000001, 12.881], [77.566, 12.881], [77.566, 12.8795], [77.56400000000001, 12.8795], [77.56400000000001, 12.881]], [[77.572, 12.8795], [77.574, 12.8795], [77.574, 12.878], [77.572, 12.878], [77.572, 12.8795]]], "type": "Polygon"}, "id": "28", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.59, 12.8675], [77.59, 12.866], [77.592, 12.866], [77.592, 12.8675], [77.59, 12.8675]]], "type": "Polygon"}, "id": "29", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.53800000000001, 12.8645], [77.53800000000001, 12.863], [77.54, 12.863], [77.54, 12.8645], [77.53800000000001, 12.8645]]], "type": "Polygon"}, "id": "30", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.584, 12.863], [77.584, 12.8615], [77.586, 12.8615], [77.586, 12.863], [77.584, 12.863]]], "type": "Polygon"}, "id": "31", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.52000000000001, 12.8615], [77.52000000000001, 12.86], [77.522, 12.86], [77.522, 12.8615], [77.52000000000001, 12.8615]]], "type": "Polygon"}, "id": "32", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.54, 12.8585], [77.54, 12.857], [77.542, 12.857], [77.542, 12.8585], [77.54, 12.8585]]], "type": "Polygon"}, "id": "33", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.56400000000001, 12.8585], [77.56400000000001, 12.857], [77.566, 12.857], [77.566, 12.8585], [77.56400000000001, 12.8585]]], "type": "Polygon"}, "id": "34", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.596, 12.8585], [77.596, 12.857], [77.598, 12.857], [77.598, 12.8585], [77.596, 12.8585]]], "type": "Polygon"}, "id": "35", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.604, 12.8585], [77.604, 12.857], [77.60600000000001, 12.857], [77.60600000000001, 12.8585], [77.604, 12.8585]]], "type": "Polygon"}, "id": "36", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.646, 12.845], [77.646, 12.8435], [77.64800000000001, 12.8435], [77.64800000000001, 12.845], [77.646, 12.845]]], "type": "Polygon"}, "id": "37", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.464, 12.8435], [77.464, 12.842], [77.46600000000001, 12.842], [77.46600000000001, 12.8435], [77.464, 12.8435]]], "type": "Polygon"}, "id": "38", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.53200000000001, 12.842], [77.53200000000001, 12.8405], [77.534, 12.8405], [77.534, 12.842], [77.53200000000001, 12.842]]], "type": "Polygon"}, "id": "39", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.622, 12.842], [77.622, 12.8405], [77.62400000000001, 12.8405], [77.62400000000001, 12.842], [77.622, 12.842]]], "type": "Polygon"}, "id": "40", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.622, 12.839], [77.622, 12.8375], [77.62400000000001, 12.8375], [77.62400000000001, 12.839], [77.622, 12.839]]], "type": "Polygon"}, "id": "41", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.552, 12.8375], [77.552, 12.836], [77.554, 12.836], [77.554, 12.8375], [77.552, 12.8375]]], "type": "Polygon"}, "id": "42", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.49000000000001, 12.854000000000001], [77.49000000000001, 12.852500000000001], [77.48400000000001, 12.852500000000001], [77.48400000000001, 12.851], [77.482, 12.851], [77.482, 12.8495], [77.48, 12.8495], [77.48, 12.845], [77.47800000000001, 12.845], [77.47800000000001, 12.8435], [77.48, 12.8435], [77.48, 12.839], [77.482, 12.839], [77.482, 12.8375], [77.48400000000001, 12.8375], [77.48400000000001, 12.836], [77.49000000000001, 12.836], [77.49000000000001, 12.8345], [77.492, 12.8345], [77.492, 12.836], [77.498, 12.836], [77.498, 12.8375], [77.5, 12.8375], [77.5, 12.839], [77.50200000000001, 12.839], [77.50200000000001, 12.8435], [77.504, 12.8435], [77.504, 12.845], [77.50200000000001, 12.845], [77.50200000000001, 12.8495], [77.5, 12.8495], [77.5, 12.851], [77.498, 12.851], [77.498, 12.852500000000001], [77.492, 12.852500000000001], [77.492, 12.854000000000001], [77.49000000000001, 12.854000000000001]], [[77.492, 12.845], [77.494, 12.845], [77.494, 12.8435], [77.492, 12.8435], [77.492, 12.845]], [[77.482, 12.842], [77.48400000000001, 12.842], [77.48400000000001, 12.8405], [77.482, 12.8405], [77.482, 12.842]], [[77.486, 12.8405], [77.488, 12.8405], [77.488, 12.839], [77.486, 12.839], [77.486, 12.8405]]], "type": "Polygon"}, "id": "43", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.522, 12.836], [77.522, 12.8345], [77.524, 12.8345], [77.524, 12.836], [77.522, 12.836]]], "type": "Polygon"}, "id": "44", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.46000000000001, 12.8345], [77.46000000000001, 12.833], [77.462, 12.833], [77.462, 12.8345], [77.46000000000001, 12.8345]]], "type": "Polygon"}, "id": "45", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.46000000000001, 12.8285], [77.46000000000001, 12.827], [77.462, 12.827], [77.462, 12.8285], [77.46000000000001, 12.8285]]], "type": "Polygon"}, "id": "46", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.49000000000001, 12.8195], [77.49000000000001, 12.818000000000001], [77.492, 12.818000000000001], [77.492, 12.8195], [77.49000000000001, 12.8195]]], "type": "Polygon"}, "id": "47", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.55, 12.8195], [77.55, 12.818000000000001], [77.552, 12.818000000000001], [77.552, 12.8195], [77.55, 12.8195]]], "type": "Polygon"}, "id": "48", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.57000000000001, 12.8195], [77.57000000000001, 12.818000000000001], [77.572, 12.818000000000001], [77.572, 12.8195], [77.57000000000001, 12.8195]]], "type": "Polygon"}, "id": "49", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.628, 12.8195], [77.628, 12.818000000000001], [77.63000000000001, 12.818000000000001], [77.63000000000001, 12.8195], [77.628, 12.8195]]], "type": "Polygon"}, "id": "50", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.468, 12.818000000000001], [77.468, 12.816500000000001], [77.47, 12.816500000000001], [77.47, 12.818000000000001], [77.468, 12.818000000000001]]], "type": "Polygon"}, "id": "51", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.5, 12.816500000000001], [77.5, 12.815000000000001], [77.50200000000001, 12.815000000000001], [77.50200000000001, 12.816500000000001], [77.5, 12.816500000000001]]], "type": "Polygon"}, "id": "52", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.60000000000001, 12.8435], [77.60000000000001, 12.842], [77.592, 12.842], [77.592, 12.8405], [77.59, 12.8405], [77.59, 12.839], [77.58800000000001, 12.839], [77.58800000000001, 12.8375], [77.586, 12.8375], [77.586, 12.836], [77.584, 12.836], [77.584, 12.83], [77.58200000000001, 12.83], [77.58200000000001, 12.8285], [77.584, 12.8285], [77.584, 12.8225], [77.586, 12.8225], [77.586, 12.821], [77.58800000000001, 12.821], [77.58800000000001, 12.8195], [77.59, 12.8195], [77.59, 12.818000000000001], [77.592, 12.818000000000001], [77.592, 12.816500000000001], [77.60000000000001, 12.816500000000001], [77.60000000000001, 12.813500000000001], [77.602, 12.813500000000001], [77.602, 12.816500000000001], [77.61, 12.816500000000001], [77.61, 12.818000000000001], [77.61200000000001, 12.818000000000001], [77.61200000000001, 12.8195], [77.614, 12.8195], [77.614, 12.821], [77.616, 12.821], [77.616, 12.8225], [77.61800000000001, 12.8225], [77.61800000000001, 12.8285], [77.62, 12.8285], [77.62, 12.83], [77.61800000000001, 12.83], [77.61800000000001, 12.836], [77.616, 12.836], [77.616, 12.8375], [77.614, 12.8375], [77.614, 12.839], [77.61200000000001, 12.839], [77.61200000000001, 12.8405], [77.61, 12.8405], [77.61, 12.842], [77.602, 12.842], [77.602, 12.8435], [77.60000000000001, 12.8435]]], "type": "Polygon"}, "id": "53", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.50200000000001, 12.813500000000001], [77.50200000000001, 12.812000000000001], [77.504, 12.812000000000001], [77.504, 12.813500000000001], [77.50200000000001, 12.813500000000001]]], "type": "Polygon"}, "id": "54", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.616, 12.813500000000001], [77.616, 12.812000000000001], [77.61800000000001, 12.812000000000001], [77.61800000000001, 12.813500000000001], [77.616, 12.813500000000001]]], "type": "Polygon"}, "id": "55", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.62, 12.813500000000001], [77.62, 12.812000000000001], [77.622, 12.812000000000001], [77.622, 12.813500000000001], [77.62, 12.813500000000001]]], "type": "Polygon"}, "id": "56", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.50800000000001, 12.807500000000001], [77.50800000000001, 12.806000000000001], [77.51, 12.806000000000001], [77.51, 12.807500000000001], [77.50800000000001, 12.807500000000001]]], "type": "Polygon"}, "id": "57", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.614, 12.807500000000001], [77.614, 12.806000000000001], [77.616, 12.806000000000001], [77.616, 12.807500000000001], [77.614, 12.807500000000001]]], "type": "Polygon"}, "id": "58", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.462, 12.806000000000001], [77.462, 12.8045], [77.464, 12.8045], [77.464, 12.806000000000001], [77.462, 12.806000000000001]]], "type": "Polygon"}, "id": "59", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.49000000000001, 12.806000000000001], [77.49000000000001, 12.8045], [77.492, 12.8045], [77.492, 12.806000000000001], [77.49000000000001, 12.806000000000001]]], "type": "Polygon"}, "id": "60", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.63000000000001, 12.806000000000001], [77.63000000000001, 12.8045], [77.632, 12.8045], [77.632, 12.806000000000001], [77.63000000000001, 12.806000000000001]]], "type": "Polygon"}, "id": "61", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.48, 12.8045], [77.48, 12.803], [77.482, 12.803], [77.482, 12.8045], [77.48, 12.8045]]], "type": "Polygon"}, "id": "62", "properties": {"type": "hotspot"}, "type": "Feature"}, {"geometry": {"coordinates": [[[77.494, 12.803], [77.494, 12.8015], [77.49600000000001, 12.8015], [77.49600000000001, 12.803], [77.494, 12.803]]], "type": "Polygon"}, "id": "63", "properties": {"type": "hotspot"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_b811a642fde1c5afeba5de65fef02982.addTo(map_99170a9707de585dc06ef457204e38b6);
+        
+    
+            var feature_group_e62431e1e7af6a1dd689d905dc01528c = L.featureGroup(
+                {}
+            );
+        
+    
+            var marker_be8fda5ea9a3d027cf7af4f5988800bc = L.marker(
+                [12.843, 77.487],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_f3e0517637ba27b64191fb5cc9b85615 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_be8fda5ea9a3d027cf7af4f5988800bc.setIcon(div_icon_f3e0517637ba27b64191fb5cc9b85615);
+        
+    
+        var popup_8c2793107028a39a2caddfe5fb41b602 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_d7a32e11fc89abd3748e95e1ee3f854d = $(`<div id="html_d7a32e11fc89abd3748e95e1ee3f854d" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #1</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2021-02-14<br/><strong>Location:</strong> Shivanahalli<br/><strong>Details:</strong> Elephant herd (4 adults, 2 calves) raided paddy fields at dawn. Approximately 2 acres of standing crop destroyed.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://timesofindia.indiatimes.com/bannerghatta-elephant-conflict-2021" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_8c2793107028a39a2caddfe5fb41b602.setContent(html_d7a32e11fc89abd3748e95e1ee3f854d);
+            
+        
+
+        marker_be8fda5ea9a3d027cf7af4f5988800bc.bindPopup(popup_8c2793107028a39a2caddfe5fb41b602)
+        ;
+
+        
+    
+    
+            var marker_624136c4a1d3a6a83851f1f375a68ab7 = L.marker(
+                [12.831, 77.511],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_9cd365bbaebc9858fc2af6f6cb32b789 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_624136c4a1d3a6a83851f1f375a68ab7.setIcon(div_icon_9cd365bbaebc9858fc2af6f6cb32b789);
+        
+    
+        var popup_4bc5347bd4f23e4066aa2975a77e83e0 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_704f04b0f5a34b37f7e61d4b25b7db7a = $(`<div id="html_704f04b0f5a34b37f7e61d4b25b7db7a" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #2</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2021-06-22<br/><strong>Location:</strong> Ragihalli<br/><strong>Details:</strong> Lone tusker entered Ragihalli village at night, damaged compound walls and a parked auto-rickshaw. No human injuries.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://deccanherald.com/ragihalli-elephant-incursion-2021" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_4bc5347bd4f23e4066aa2975a77e83e0.setContent(html_704f04b0f5a34b37f7e61d4b25b7db7a);
+            
+        
+
+        marker_624136c4a1d3a6a83851f1f375a68ab7.bindPopup(popup_4bc5347bd4f23e4066aa2975a77e83e0)
+        ;
+
+        
+    
+    
+            var marker_1e31cf4cdde2fbe8e814eab8c683cfe2 = L.marker(
+                [12.757, 77.601],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_78d60a5cd617a30c7d094e58c7454119 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_1e31cf4cdde2fbe8e814eab8c683cfe2.setIcon(div_icon_78d60a5cd617a30c7d094e58c7454119);
+        
+    
+        var popup_700d15e141468beec1c0b318e1287473 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_b01199e11bb88a5e62916f029c963e4d = $(`<div id="html_b01199e11bb88a5e62916f029c963e4d" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #3</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2021-09-08<br/><strong>Location:</strong> Harohalli<br/><strong>Details:</strong> Three elephants crossed NH-948 near Harohalli. Traffic disrupted for 4 hours. Forest dept deployed team.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://thehindu.com/harohalli-elephant-crossing-2021" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_700d15e141468beec1c0b318e1287473.setContent(html_b01199e11bb88a5e62916f029c963e4d);
+            
+        
+
+        marker_1e31cf4cdde2fbe8e814eab8c683cfe2.bindPopup(popup_700d15e141468beec1c0b318e1287473)
+        ;
+
+        
+    
+    
+            var marker_ac61beee827980bc38c679bf6e401946 = L.marker(
+                [12.79, 77.52],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_248f76cbf6b24f79a1ad18a9ade1e750 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_ac61beee827980bc38c679bf6e401946.setIcon(div_icon_248f76cbf6b24f79a1ad18a9ade1e750);
+        
+    
+        var popup_9e6ca75ddeff2e3e06d8a8bab4949dcb = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_547724ebb2db4941c82db5bdd80119b5 = $(`<div id="html_547724ebb2db4941c82db5bdd80119b5" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #4</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2021-12-03<br/><strong>Location:</strong> Kanakapura Road<br/><strong>Details:</strong> Elephant spotted near construction site along Kanakapura Road. Workers evacuated. Animal retreated to forest by evening.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://bangaloremirror.com/kanakapura-elephant-sighting-2021" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_9e6ca75ddeff2e3e06d8a8bab4949dcb.setContent(html_547724ebb2db4941c82db5bdd80119b5);
+            
+        
+
+        marker_ac61beee827980bc38c679bf6e401946.bindPopup(popup_9e6ca75ddeff2e3e06d8a8bab4949dcb)
+        ;
+
+        
+    
+    
+            var marker_a645026acac4090bb56fd1f0f6c3beda = L.marker(
+                [12.845, 77.489],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_8b32c7df30e985107cc3a3da50913eef = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_a645026acac4090bb56fd1f0f6c3beda.setIcon(div_icon_8b32c7df30e985107cc3a3da50913eef);
+        
+    
+        var popup_1d9cfcb450927e81335dbc12b4b3c1be = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_cbf27de91df33c716b355085c5af8e6c = $(`<div id="html_cbf27de91df33c716b355085c5af8e6c" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #5</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2022-03-17<br/><strong>Location:</strong> Shivanahalli<br/><strong>Details:</strong> Repeat crop raid by elephant herd. Banana and coconut plantations damaged across 3 farms.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://timesofindia.indiatimes.com/shivanahalli-crop-raid-2022" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_1d9cfcb450927e81335dbc12b4b3c1be.setContent(html_cbf27de91df33c716b355085c5af8e6c);
+            
+        
+
+        marker_a645026acac4090bb56fd1f0f6c3beda.bindPopup(popup_1d9cfcb450927e81335dbc12b4b3c1be)
+        ;
+
+        
+    
+    
+            var marker_ffb16185ea54dcd88c7c829c08169edd = L.marker(
+                [12.833, 77.509],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_3e96bef0daea1be57294a5fe259135a4 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_ffb16185ea54dcd88c7c829c08169edd.setIcon(div_icon_3e96bef0daea1be57294a5fe259135a4);
+        
+    
+        var popup_73a8363746e4835941cf8f9a1135895b = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_47ff2f43e5907c280841a571c592be05 = $(`<div id="html_47ff2f43e5907c280841a571c592be05" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #6</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2022-07-29<br/><strong>Location:</strong> Ragihalli<br/><strong>Details:</strong> Mother elephant and calf found near Ragihalli lake. Forest rangers established perimeter. Safe corridor created.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://deccanherald.com/ragihalli-elephant-calf-2022" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_73a8363746e4835941cf8f9a1135895b.setContent(html_47ff2f43e5907c280841a571c592be05);
+            
+        
+
+        marker_ffb16185ea54dcd88c7c829c08169edd.bindPopup(popup_73a8363746e4835941cf8f9a1135895b)
+        ;
+
+        
+    
+    
+            var marker_25639a75a4a4bc36a535167e31b829dc = L.marker(
+                [12.87, 77.597],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_e0423837183ec08e2e9deace60d1f06b = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_25639a75a4a4bc36a535167e31b829dc.setIcon(div_icon_e0423837183ec08e2e9deace60d1f06b);
+        
+    
+        var popup_f0dbee5f8cb8e5da77876a63d2bc9161 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_ad4ad18cc7ffae8880c281ab6a4e8d34 = $(`<div id="html_ad4ad18cc7ffae8880c281ab6a4e8d34" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #7</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2022-11-11<br/><strong>Location:</strong> Bannerghatta Road<br/><strong>Details:</strong> Elephant herd blocked traffic on Bannerghatta Main Road for 2 hours during early morning commute.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://bangaloremirror.com/bannerghatta-road-elephant-2022" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_f0dbee5f8cb8e5da77876a63d2bc9161.setContent(html_ad4ad18cc7ffae8880c281ab6a4e8d34);
+            
+        
+
+        marker_25639a75a4a4bc36a535167e31b829dc.bindPopup(popup_f0dbee5f8cb8e5da77876a63d2bc9161)
+        ;
+
+        
+    
+    
+            var marker_8b55077f19ac4b370079df36cc32febb = L.marker(
+                [12.76, 77.605],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_e8cc9e54aeb45785c2be1def4d2663ea = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_8b55077f19ac4b370079df36cc32febb.setIcon(div_icon_e8cc9e54aeb45785c2be1def4d2663ea);
+        
+    
+        var popup_052acc9bef9182c63cfd7d289ad05f7c = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_46e2a2dd174ee7ac88135fc3297b893a = $(`<div id="html_46e2a2dd174ee7ac88135fc3297b893a" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #8</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2023-01-25<br/><strong>Location:</strong> Harohalli<br/><strong>Details:</strong> Two elephants damaged farm shed and water tank in Harohalli outskirts. Compensation claim filed.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://thehindu.com/harohalli-farm-damage-2023" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_052acc9bef9182c63cfd7d289ad05f7c.setContent(html_46e2a2dd174ee7ac88135fc3297b893a);
+            
+        
+
+        marker_8b55077f19ac4b370079df36cc32febb.bindPopup(popup_052acc9bef9182c63cfd7d289ad05f7c)
+        ;
+
+        
+    
+    
+            var marker_9706010bc44e521155068cca60a65227 = L.marker(
+                [12.795, 77.518],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_84395670bdc23a09a5443df9a15ecdd8 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_9706010bc44e521155068cca60a65227.setIcon(div_icon_84395670bdc23a09a5443df9a15ecdd8);
+        
+    
+        var popup_3296d3f9751a5b728f81e74495d0c0b4 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_0736511444f525cdc8626ac97b7ee661 = $(`<div id="html_0736511444f525cdc8626ac97b7ee661" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #9</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2023-05-14<br/><strong>Location:</strong> Kanakapura Road<br/><strong>Details:</strong> Elephant footprints found near new residential layout on Kanakapura Road. Forest dept issued advisory.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://deccanherald.com/kanakapura-elephant-tracks-2023" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_3296d3f9751a5b728f81e74495d0c0b4.setContent(html_0736511444f525cdc8626ac97b7ee661);
+            
+        
+
+        marker_9706010bc44e521155068cca60a65227.bindPopup(popup_3296d3f9751a5b728f81e74495d0c0b4)
+        ;
+
+        
+    
+    
+            var marker_8e7bc104e737f84000997b90143623c7 = L.marker(
+                [12.841, 77.485],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_5e42c3129a9a48ae2a05a9d5e92c958a = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_8e7bc104e737f84000997b90143623c7.setIcon(div_icon_5e42c3129a9a48ae2a05a9d5e92c958a);
+        
+    
+        var popup_a6e6f209d711316975aea04d2784457e = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_b8124f88572a688beec169c2fdbe500c = $(`<div id="html_b8124f88572a688beec169c2fdbe500c" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #10</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2023-08-30<br/><strong>Location:</strong> Shivanahalli<br/><strong>Details:</strong> Night-time crop raid. Electric fence breached by adult tusker. Sugarcane field trampled.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://timesofindia.indiatimes.com/shivanahalli-fence-breach-2023" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_a6e6f209d711316975aea04d2784457e.setContent(html_b8124f88572a688beec169c2fdbe500c);
+            
+        
+
+        marker_8e7bc104e737f84000997b90143623c7.bindPopup(popup_a6e6f209d711316975aea04d2784457e)
+        ;
+
+        
+    
+    
+            var marker_a1a20c5253ddc04d7d57a44b345a7b91 = L.marker(
+                [12.829, 77.513],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_336b1b2ffe8ef2cbf0a122d8127a0f59 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_a1a20c5253ddc04d7d57a44b345a7b91.setIcon(div_icon_336b1b2ffe8ef2cbf0a122d8127a0f59);
+        
+    
+        var popup_a67871e40e9e39ebce2a7cdf1791e1f0 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_1422300ee4a41f91adbb21b62b07f98d = $(`<div id="html_1422300ee4a41f91adbb21b62b07f98d" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #11</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2024-02-19<br/><strong>Location:</strong> Ragihalli<br/><strong>Details:</strong> Herd of 6 elephants entered Ragihalli village. Solar-powered alarm system activated. Elephants redirected.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://bangaloremirror.com/ragihalli-alarm-system-2024" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_a67871e40e9e39ebce2a7cdf1791e1f0.setContent(html_1422300ee4a41f91adbb21b62b07f98d);
+            
+        
+
+        marker_a1a20c5253ddc04d7d57a44b345a7b91.bindPopup(popup_a67871e40e9e39ebce2a7cdf1791e1f0)
+        ;
+
+        
+    
+    
+            var marker_7f329bd0084b20f23d3cfec863118b18 = L.marker(
+                [12.862, 77.58],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_1afe098ef93524b3b39e80e61597ac28 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_7f329bd0084b20f23d3cfec863118b18.setIcon(div_icon_1afe098ef93524b3b39e80e61597ac28);
+        
+    
+        var popup_f7f0342a4073615f45818a0637e33d13 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_37cfe8ac8ecc0468323781485c558a77 = $(`<div id="html_37cfe8ac8ecc0468323781485c558a77" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #12</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2024-06-07<br/><strong>Location:</strong> Bannerghatta<br/><strong>Details:</strong> Juvenile elephant separated from herd near Bannerghatta Biological Park perimeter. Reunited after 8-hour operation.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://thehindu.com/bannerghatta-juvenile-elephant-2024" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_f7f0342a4073615f45818a0637e33d13.setContent(html_37cfe8ac8ecc0468323781485c558a77);
+            
+        
+
+        marker_7f329bd0084b20f23d3cfec863118b18.bindPopup(popup_f7f0342a4073615f45818a0637e33d13)
+        ;
+
+        
+    
+    
+            var marker_e07e1874a82cf9ed8a4bfbf7c00091a1 = L.marker(
+                [12.755, 77.598],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_975bcfe78e04fba83e2022775a507e5a = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_e07e1874a82cf9ed8a4bfbf7c00091a1.setIcon(div_icon_975bcfe78e04fba83e2022775a507e5a);
+        
+    
+        var popup_b46ceaed18226b62f0ce507aea490eef = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_2d1d9f297bbda2452340a5267a8c590f = $(`<div id="html_2d1d9f297bbda2452340a5267a8c590f" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #13</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2024-10-22<br/><strong>Location:</strong> Harohalli<br/><strong>Details:</strong> Elephant damaged newly constructed boundary wall of residential plot. Increasing encroachment cited as cause.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://deccanherald.com/harohalli-wall-damage-2024" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_b46ceaed18226b62f0ce507aea490eef.setContent(html_2d1d9f297bbda2452340a5267a8c590f);
+            
+        
+
+        marker_e07e1874a82cf9ed8a4bfbf7c00091a1.bindPopup(popup_b46ceaed18226b62f0ce507aea490eef)
+        ;
+
+        
+    
+    
+            var marker_5c28a4ac309d3c8b388e3eaff5c0fbab = L.marker(
+                [12.788, 77.522],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_b5dae0f15421020e341bcd5907d4b93b = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_5c28a4ac309d3c8b388e3eaff5c0fbab.setIcon(div_icon_b5dae0f15421020e341bcd5907d4b93b);
+        
+    
+        var popup_5310b1319b1be5252d5304d35c8ff77b = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_e643a74b3887311c74f1c765e81d2ffc = $(`<div id="html_e643a74b3887311c74f1c765e81d2ffc" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #14</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2025-04-03<br/><strong>Location:</strong> Kanakapura Road<br/><strong>Details:</strong> CCTV footage captured elephant crossing through gap in incomplete fencing along Kanakapura stretch.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://bangaloremirror.com/kanakapura-cctv-elephant-2025" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_5310b1319b1be5252d5304d35c8ff77b.setContent(html_e643a74b3887311c74f1c765e81d2ffc);
+            
+        
+
+        marker_5c28a4ac309d3c8b388e3eaff5c0fbab.bindPopup(popup_5310b1319b1be5252d5304d35c8ff77b)
+        ;
+
+        
+    
+    
+            var marker_748f67403e3aec531141033727b8696a = L.marker(
+                [12.847, 77.49],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_9496ee3df56137d27aecada0c7dd9bea = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_748f67403e3aec531141033727b8696a.setIcon(div_icon_9496ee3df56137d27aecada0c7dd9bea);
+        
+    
+        var popup_da1ae9905c95008362659892ff7e0a30 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_0654ef270c53a181a4107df9f0976c3a = $(`<div id="html_0654ef270c53a181a4107df9f0976c3a" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #15</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2025-11-18<br/><strong>Location:</strong> Shivanahalli<br/><strong>Details:</strong> Major crop raid — 5 elephants destroyed ragi and maize across 4 hectares. Largest single incident in 2025.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://timesofindia.indiatimes.com/shivanahalli-major-raid-2025" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_da1ae9905c95008362659892ff7e0a30.setContent(html_0654ef270c53a181a4107df9f0976c3a);
+            
+        
+
+        marker_748f67403e3aec531141033727b8696a.bindPopup(popup_da1ae9905c95008362659892ff7e0a30)
+        ;
+
+        
+    
+    
+            var marker_6cfdd7cb94b7ca813c6561e6d84ab04f = L.marker(
+                [12.835, 77.507],
+                {}
+            ).addTo(feature_group_e62431e1e7af6a1dd689d905dc01528c);
+        
+    
+            var div_icon_7b091f79c68fdae9551b469797d3411b = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 18px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8));\"\u003e\ud83d\udc18\u003c/div\u003e", "iconAnchor": [10, 10], "iconSize": [20, 20]});
+            marker_6cfdd7cb94b7ca813c6561e6d84ab04f.setIcon(div_icon_7b091f79c68fdae9551b469797d3411b);
+        
+    
+        var popup_5fc3885e542f415a0d03a6442dc4932b = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_1287b783eb17dfe0b7b49fd00a2b1217 = $(`<div id="html_1287b783eb17dfe0b7b49fd00a2b1217" style="width: 100.0%; height: 100.0%;"><div style="font-family: 'Space Mono', monospace; font-size: 11px; color: #ffffff; background-color: #0d0f12; padding: 10px; border-radius: 6px; width: 220px; border: 1px solid #e63946; box-shadow: 0 0 10px rgba(230,57,70,0.2);"><strong style="color: #e63946; font-size: 12px;">🐘 CONFLICT EVENT #16</strong><br/><hr style="border: 0; border-top: 1px solid #333; margin: 6px 0;"/><strong>Date:</strong> 2026-01-09<br/><strong>Location:</strong> Ragihalli<br/><strong>Details:</strong> Elephant herd of 8 spotted within 500m of new apartment complex. Emergency corridor clearing initiated.<br/><div style="margin-top: 8px; text-align: right;"><a href="https://thehindu.com/ragihalli-apartment-elephants-2026" target="_blank" style="color: #00e5cc; text-decoration: none; font-weight: bold;">Source Report &rarr;</a></div></div></div>`)[0];
+                popup_5fc3885e542f415a0d03a6442dc4932b.setContent(html_1287b783eb17dfe0b7b49fd00a2b1217);
+            
+        
+
+        marker_6cfdd7cb94b7ca813c6561e6d84ab04f.bindPopup(popup_5fc3885e542f415a0d03a6442dc4932b)
+        ;
+
+        
+    
+    
+            feature_group_e62431e1e7af6a1dd689d905dc01528c.addTo(map_99170a9707de585dc06ef457204e38b6);
+        
+    
+            var polygon_3a589a350e35dd8d63ccdcc62e330a06 = L.polygon(
+                [[12.8, 77.45], [12.8, 77.65], [12.95, 77.65], [12.95, 77.45], [12.8, 77.45]],
+                {"bubblingMouseEvents": true, "color": "#2d6a4f", "dashArray": "6, 6", "dashOffset": null, "fill": false, "fillColor": "#2d6a4f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_99170a9707de585dc06ef457204e38b6);
+        
+    
+            polygon_3a589a350e35dd8d63ccdcc62e330a06.bindTooltip(
+                `<div>
+                     Bannerghatta ESZ Boundary
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var layer_control_40aff9a5fcda11c0149f438b9fced713_layers = {
+                base_layers : {
+                    "cartodbdarkmatter" : tile_layer_f6d596f9cf6a7bea39726b72f61f6928,
+                },
+                overlays :  {
+                    "Concrete Abundance (2026)" : image_overlay_df527d0e52688ccab1b2be82c77f4712,
+                    "Encroachment Hotspots (Growth \u003e 10%)" : geo_json_b811a642fde1c5afeba5de65fef02982,
+                    "Elephant Conflict Events (2021-2026)" : feature_group_e62431e1e7af6a1dd689d905dc01528c,
+                },
+            };
+            let layer_control_40aff9a5fcda11c0149f438b9fced713 = L.control.layers(
+                layer_control_40aff9a5fcda11c0149f438b9fced713_layers.base_layers,
+                layer_control_40aff9a5fcda11c0149f438b9fced713_layers.overlays,
+                {"autoZIndex": true, "collapsed": true, "position": "topright"}
+            ).addTo(map_99170a9707de585dc06ef457204e38b6);
+
+        
+</script>
+</html>
